@@ -14,7 +14,8 @@
     position: sticky;
     top: 0;
     height: 100vh;
-    padding: 88px 0 48px;
+    padding: 48px 0 48px 14px;
+    margin-left: -14px; /* room for the status dot's pulse, which overflow-y would clip */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -24,7 +25,7 @@
 }
 
 /* ─── Sidebar ────────────────────────────────────────────────── */
-.sidebar { padding: 48px 0 8px; }
+@media (max-width: 1023px) { .sidebar { padding: 48px 0 8px; } }
 
 .name {
   font-size: 2.3rem;

@@ -2,7 +2,7 @@
  * A tiny platformer that runs on top of the real page.
  *
  * - Every line of text, row, and button is a one-way platform.
- * - Down while standing on a row opens it; anywhere else it drops through.
+ * - Down drops through a platform. Click or tap a row to open it.
  * - Jump again in mid-air to fire the jetpack (fuel refills on the ground).
  * - Coins sit on metrics and text lines. Collect them all to win.
  * - A bug flies after you. Stomp it, or lose a heart when it touches you.
@@ -90,7 +90,6 @@ export function createWalker(canvas) {
   root.classList.add('walking');
 
   let platforms = [];
-  let rows = [];
   let coins = [];
   let particles = [];
   let colors = readColors();
@@ -133,13 +132,11 @@ export function createWalker(canvas) {
     }
 
     platforms = merged.filter((p) => p.x2 - p.x1 >= 14);
-    rows = [];
     for (const el of document.querySelectorAll(BOXES)) {
       if (hidden(el)) continue;
       const r = el.getBoundingClientRect();
       if (r.width < 20 || r.height < 10) continue;
       platforms.push({ x1: r.left + sx, x2: r.right + sx, y: r.top + sy });
-      if (el.matches('.row-button')) rows.push({ el, x1: r.left + sx, x2: r.right + sx, top: r.top + sy, bottom: r.bottom + sy });
     }
     const floor = Math.max(document.documentElement.scrollHeight, window.innerHeight + sy);
     platforms.push({ x1: -1e5, x2: 1e5, y: floor, floor: true });
@@ -311,7 +308,9 @@ export function createWalker(canvas) {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const target = Math.max(0, Math.min(maxScroll, me.y - window.innerHeight * 0.45));
     const delta = target - window.scrollY;
-    if (Math.abs(delta) > 2) window.scrollTo(window.scrollX, reduced ? target : window.scrollY + delta * 0.12);
+    // behavior 'instant' overrides the site's smooth scrolling, which would
+    // otherwise restart a slow animation every frame.
+    if (Math.abs(delta) > 2) window.scrollTo({ top: reduced ? target : window.scrollY + delta * 0.2, behavior: 'instant' });
   }
 
   function stepBug() {
@@ -420,27 +419,13 @@ export function createWalker(canvas) {
   }
 
   // ─── Input ──────────────────────────────────────────────────────
-  function toggleRowUnderfoot() {
-    const cx = me.x + W / 2;
-    const feet = me.y + H;
-    const row = rows.find((r) => cx > r.x1 && cx < r.x2 && feet >= r.top - 3 && feet <= r.bottom + 2);
-    if (!row) return false;
-    row.el.click();
-    row.el.classList.add('walk-bumped');
-    setTimeout(() => row.el.classList.remove('walk-bumped'), 220);
-    me.vy = -3; // a little hop so it reads as an action
-    setTimeout(measure, 60);
-    setTimeout(measure, 400); // rows animate open; re-measure as they settle
-    return true;
-  }
-
   function press(action, down) {
     if (action === 'jump' && down && !input.jump) {
       if (me.ground || me.coyote > 0) me.buffer = BUFFER;
       else if (me.fuel > 5) me.jetting = true; // jump again in the air: jetpack
     }
     if (action === 'jump' && !down) me.jetting = false;
-    if (action === 'down' && down && !input.down && me.ground && !toggleRowUnderfoot()) me.dropUntil = frame + 14;
+    if (action === 'down' && down && !input.down && me.ground) me.dropUntil = frame + 14;
     input[action] = down;
   }
 
@@ -501,9 +486,16 @@ export function createWalker(canvas) {
     measure();
     colors = readColors();
   }, 500);
+  // Rows still open with a normal click or tap; re-measure as they animate.
+  const onClick = (e) => {
+    if (!e.target.closest?.('.row-button')) return;
+    setTimeout(measure, 60);
+    setTimeout(measure, 400);
+  };
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('resize', resize);
+  document.addEventListener('click', onClick);
 
   return {
     press,
@@ -515,6 +507,7 @@ export function createWalker(canvas) {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('resize', resize);
+      document.removeEventListener('click', onClick);
       root.classList.remove('walking');
       document.querySelectorAll('.metric-hit').forEach((el) => el.classList.remove('metric-hit'));
     },

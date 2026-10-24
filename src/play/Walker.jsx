@@ -66,7 +66,7 @@ export default function Walker({ onClose }) {
         </span>
         <span className="walk-help">
           <kbd>←</kbd>
-          <kbd>→</kbd> run · <kbd>↑</kbd> jump, again to fly · <kbd>↓</kbd> on a row opens it · stomp the bug
+          <kbd>→</kbd> run · <kbd>↑</kbd> jump, again to fly · <kbd>↓</kbd> drop · click a row to open it · stomp the bug
         </span>
         <span className="walk-help-touch">▲▲ to fly</span>
         <button type="button" className="walk-close" onClick={onClose} aria-label="Stop playing">
@@ -114,7 +114,7 @@ export default function Walker({ onClose }) {
             <Pad action="right" label="Run right" walker={walker}>▶</Pad>
           </div>
           <div>
-            <Pad action="down" label="Open row or drop down" walker={walker}>▼</Pad>
+            <Pad action="down" label="Drop down" walker={walker}>▼</Pad>
             <Pad action="jump" label="Jump, or fly with the jetpack" walker={walker}>▲</Pad>
           </div>
         </div>

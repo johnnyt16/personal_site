@@ -144,43 +144,35 @@ export function createWorld(items, layer) {
     Bodies.rectangle(W / 2, -H - T / 2, W * 3, T, wall),
   ];
 
-  // A round "hand" that follows the cursor and shoves pieces around.
-  const hand = Bodies.circle(-200, -200, 34, { isStatic: true });
-  Composite.add(engine.world, [...items.map((i) => i.body), ...bounds, hand]);
+  Composite.add(engine.world, [...items.map((i) => i.body), ...bounds]);
 
   const mouse = Mouse.create(layer);
   const grab = MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.18, damping: 0.1 } });
   Composite.add(engine.world, grab);
 
   const pieces = items.map((i) => i.body);
+  // Wake a sleeping piece the moment it's grabbed.
+  const onGrab = (e) => e.body && Sleeping.set(e.body, false);
+  Events.on(grab, 'startdrag', onGrab);
 
   // Fallen links and buttons still work: a quick tap without a drag
-  // activates the real element the piece was copied from.
+  // activates the real element the piece was copied from. Remember what was
+  // under the pointer at press time, since the piece can shift before release.
   let downAt = null;
-  const onDown = (e) => (downAt = { x: e.clientX, y: e.clientY, t: performance.now() });
+  const onDown = (e) => {
+    const [hit] = Query.point(pieces, { x: e.clientX, y: e.clientY });
+    downAt = { x: e.clientX, y: e.clientY, t: performance.now(), item: items.find((i) => i.body === hit) };
+  };
   const onUp = (e) => {
     if (!downAt) return;
+    const { item } = downAt;
     const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
-    const quick = performance.now() - downAt.t < 400;
+    const quick = performance.now() - downAt.t < 450;
     downAt = null;
-    if (moved > 6 || !quick) return;
-    const [hit] = Query.point(pieces, { x: e.clientX, y: e.clientY });
-    items.find((i) => i.body === hit)?.target?.click();
+    if (moved <= 8 && quick) item?.target?.click();
   };
   layer.addEventListener('pointerdown', onDown);
   layer.addEventListener('pointerup', onUp);
-  const onMove = () => {
-    if (grab.body) {
-      Body.setPosition(hand, { x: -200, y: -200 });
-      return;
-    }
-    Body.setPosition(hand, { x: mouse.position.x, y: mouse.position.y });
-    const p = mouse.position;
-    for (const b of Query.region(pieces, { min: { x: p.x - 60, y: p.y - 60 }, max: { x: p.x + 60, y: p.y + 60 } })) {
-      Sleeping.set(b, false);
-    }
-  };
-  Events.on(grab, 'mousemove', onMove);
 
   let raf = 0;
   let running = true;
@@ -249,7 +241,7 @@ export function createWorld(items, layer) {
       running = false;
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
-      Events.off(grab, 'mousemove', onMove);
+      Events.off(grab, 'startdrag', onGrab);
       layer.removeEventListener('pointerdown', onDown);
       layer.removeEventListener('pointerup', onUp);
       Mouse.clearSourceEvents?.(mouse);

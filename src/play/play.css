@@ -1,10 +1,10 @@
 /* Loaded only with play mode or the terminal. */
 
 /* ─── Gravity ────────────────────────────────────────────────── */
-.g-layer { position: fixed; inset: 0; z-index: 9000; overflow: hidden; cursor: grab; touch-action: none; }
-.g-layer:active { cursor: grabbing; }
+.g-layer { position: fixed; inset: 0; z-index: 9000; overflow: hidden; touch-action: none; }
 .g-layer.is-idle { pointer-events: none; }
-.g-piece { will-change: transform; user-select: none; }
+.g-piece { will-change: transform; user-select: none; cursor: grab; }
+.g-piece:active { cursor: grabbing; }
 .g-piece.g-clickable { cursor: pointer; }
 .g-piece.g-clickable:hover { text-decoration: underline; text-underline-offset: 3px; }
 

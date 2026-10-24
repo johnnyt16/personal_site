@@ -96,9 +96,6 @@
 .walk-btn-hot { background: var(--text); border-color: var(--text); color: var(--bg); }
 
 /* Rows react when opened from the game; metrics light up when collected. */
-/* Animate the title only: moving the row itself would shift the platform. */
-.walk-bumped .row-title { display: inline-block; animation: walk-bump 0.22s ease; }
-@keyframes walk-bump { 50% { transform: translateY(3px); } }
 .metric-hit { color: var(--accent); transition: color 0.3s ease; }
 
 /* On-screen controls for touch devices. */
