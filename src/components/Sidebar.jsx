@@ -32,7 +32,6 @@ export default function Sidebar({ active }) {
         <h1 className="name" onClick={onNameTap}>
           {profile.name}
         </h1>
-        <p className="line">{profile.line}</p>
         <p className="intro">{profile.intro}</p>
         <p className="status">
           <span className="status-dot" aria-hidden="true" />

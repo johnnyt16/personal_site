@@ -74,7 +74,7 @@
   animation: walk-pop 0.3s var(--ease) both;
 }
 @keyframes walk-pop { from { opacity: 0; transform: translate(-50%, -46%) scale(0.97); } }
-.walk-end-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; }
+.walk-end-title { font-family: var(--sans); font-size: 1.6rem; font-weight: 600; }
 .walk-end-sub { margin-top: 6px; font-size: 0.92rem; color: var(--muted); }
 .walk-end-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .walk-btn {

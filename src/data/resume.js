@@ -9,11 +9,11 @@
 
 export const profile = {
   name: 'Johnny McConkie',
-  line: 'Full-stack engineer in Provo. I usually end up selling what I build, too.',
   intro:
     'I like building things, so I build a lot of them: two startups, an AI bookkeeping platform, client websites, a couple of trading bots, and whatever’s next.',
-  status: 'Graduating BYU Dec 2026 · open to engineering roles starting Jan 2027',
-  positioning: 'Full-stack engineer in Provo. I usually end up selling what I build, too.',
+  status: 'Graduating BYU Dec 2026 · open to roles starting Jan 2027',
+  // Search and link-preview description; not shown on the page.
+  positioning: 'BYU Information Systems, December 2026. Co-founder of Voley; builds LedgerLine and AttendEase.',
   email: 'johntaylormcc@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mcconkiejohn',
   github: 'https://github.com/johnnyt16',
@@ -22,7 +22,7 @@ export const profile = {
 
 export const research = {
   slug: 'llm-classification',
-  title: 'LLM classification study',
+  title: 'LLM evaluation benchmark',
   role: 'Directed study, BYU',
   period: '2026',
   metric: '60-condition benchmark',
@@ -38,12 +38,12 @@ export const research = {
 export const experience = [
   {
     slug: 'big-star',
-    title: 'Big Star Concrete',
-    role: 'Sales & Project Manager',
+    title: 'Big Star Construction & Design',
+    role: 'Project Manager',
     period: '2024–now',
     metric: '+25% sales efficiency',
     detail:
-      'Sales and project management for Big Star Concrete & Premium Surface Solutions. Designed an on-site estimating process that shortened quote-to-close, and built the CRM lead tracker and follow-up cadence.',
+      'Sales and project management for Big Star Construction & Design. Designed an on-site estimating process that shortened quote-to-close, and built the CRM lead tracker and follow-up cadence.',
   },
   {
     slug: 'sunrun',
@@ -75,7 +75,7 @@ export const education = {
 /** "Off the clock" section. */
 export const life = [
   { text: 'Guitarist in ruca83', link: { label: 'linktr.ee/ruca83', href: 'https://linktr.ee/ruca83' } },
-  { text: 'Two-year mission in Quito, Ecuador, where I led and trained 150+ missionaries. Conversational Spanish.' },
+  { text: 'Two-year mission in Quito, Ecuador, where I led and trained 150+ missionaries. Fluent Spanish.' },
   { text: 'Eagle Scout and avid outdoorsman' },
 ];
 
@@ -83,7 +83,7 @@ export const life = [
 export const funFacts = [
   'Guitarist in ruca83: linktr.ee/ruca83',
   'Two-year service mission in Quito, Ecuador; led and trained 150+ missionaries',
-  'Conversational Spanish',
+  'Fluent Spanish',
   'Eagle Scout and avid outdoorsman',
   'BYU Sloan Speech Showcase finalist',
 ];
@@ -94,8 +94,8 @@ export const tools =
 /** Home page sections, in order. Drives the sidebar nav. */
 export const sections = [
   { id: 'work', label: 'Work' },
-  { id: 'projects', label: 'Projects' },
   { id: 'research', label: 'Research' },
+  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
   { id: 'life', label: 'Off the clock' },

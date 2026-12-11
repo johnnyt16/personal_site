@@ -70,11 +70,11 @@ function hidden(el) {
 function readColors() {
   const cs = getComputedStyle(document.documentElement);
   const v = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
-  const text = v('--text', '#1b1a18');
-  const accent = v('--accent', '#9a3412');
+  const text = v('--text', '#15181a');
+  const accent = v('--accent', '#1f5f4a');
   return {
-    c: accent, b: accent, h: text, p: text, f: text, e: text, s: '#f2c29b', j: v('--muted', '#57554f'),
-    k: text, r: '#dc2626', w: v('--bg', '#fbfaf7'), g: v('--muted', '#57554f'),
+    c: accent, b: accent, h: text, p: text, f: text, e: text, s: '#f2c29b', j: v('--muted', '#535a5e'),
+    k: text, r: '#dc2626', w: v('--bg', '#f7f7f5'), g: v('--muted', '#535a5e'),
     coin: '#e0a400',
   };
 }

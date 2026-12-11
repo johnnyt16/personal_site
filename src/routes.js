@@ -15,7 +15,7 @@ export const routes = [
     page: 'home',
     title: 'Johnny McConkie',
     description:
-      'Johnny McConkie: full-stack engineer in Provo who usually ends up selling what he builds, too. Voley, LedgerLine, AttendEase. BYU Information Systems, December 2026.',
+      'Johnny McConkie: BYU Information Systems, December 2026. Voley, LedgerLine, AttendEase. Based in Provo, Utah.',
   },
   ...caseStudies.map((cs) => ({
     path: cs.path,

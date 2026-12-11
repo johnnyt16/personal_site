@@ -62,17 +62,17 @@ export default function Home() {
           </ul>
         </Section>
 
+        <Section id="research" title="Research">
+          <ul className="rows">
+            <Row item={research} />
+          </ul>
+        </Section>
+
         <Section id="projects" title="Projects">
           <ul className="rows">
             {sideProjects.map((p) => (
               <Row key={p.slug} item={p} />
             ))}
-          </ul>
-        </Section>
-
-        <Section id="research" title="Research">
-          <ul className="rows">
-            <Row item={research} />
           </ul>
         </Section>
 
@@ -126,7 +126,7 @@ export default function Home() {
         </Section>
 
         <footer className="footer">
-          <span>Source Serif &amp; Inter · React + Vite · Railway</span>
+          <span>IBM Plex · React + Vite · Railway</span>
           <span className="footer-eggs">
             <button type="button" className="footer-term" onClick={startWalk} aria-label="Play a little platformer on this page" title="Run around">
               <svg viewBox="0 0 10 14" width="12" height="17" aria-hidden="true" shapeRendering="crispEdges">

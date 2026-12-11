@@ -49,7 +49,7 @@ export const projects = [
     featured: true,
     title: 'AttendEase',
     role: 'Technical Co-founder',
-    period: '2024–25',
+    period: '2025–26',
     metric: '~99% match with manual roll',
     detail: 'Facial-recognition attendance for schools, started through BYU’s Crocker Innovation Fellowship.',
     highlights: [

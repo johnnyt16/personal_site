@@ -4,21 +4,23 @@
 <head>
 <meta charset="utf-8" />
 <style>
-  @font-face { font-family: SourceSerif; src: url(../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2); font-weight: 200 900; }
-  @font-face { font-family: InterVar; src: url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2); font-weight: 100 900; }
+  @font-face { font-family: Plex; src: url(../../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2); font-weight: 100 700; }
+  @font-face { font-family: PlexMono; src: url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2); font-weight: 400; }
   * { margin: 0; box-sizing: border-box; }
-  body { width: 1200px; height: 630px; background: #fbfaf7; color: #1b1a18; font-family: InterVar; padding: 88px 96px; display: flex; flex-direction: column; }
-  h1 { font-family: SourceSerif; font-weight: 600; font-size: 92px; letter-spacing: -0.02em; line-height: 1; }
-  .pos { font-family: SourceSerif; font-size: 44px; margin-top: 22px; line-height: 1.2; }
-  .proof { margin-top: 36px; font-size: 28px; color: #57554f; }
-  .proof b { color: #1b1a18; font-weight: 600; }
-  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 24px; color: #57554f; border-top: 2px solid #e2dfd8; padding-top: 28px; }
+  body { width: 1200px; height: 630px; background: #f7f7f5; color: #15181a; font-family: Plex; padding: 88px 96px; display: flex; flex-direction: column; }
+  .bar { width: 64px; height: 7px; background: #1f5f4a; margin-bottom: 40px; }
+  h1 { font-weight: 600; font-size: 96px; letter-spacing: -0.03em; line-height: 1; }
+  .pos { font-family: PlexMono; font-size: 30px; margin-top: 28px; color: #535a5e; }
+  .proof { margin-top: 36px; font-size: 30px; color: #535a5e; }
+  .proof b { color: #15181a; font-weight: 600; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-family: PlexMono; font-size: 24px; color: #535a5e; border-top: 2px solid #15181a; padding-top: 28px; }
 </style>
 </head>
 <body>
+  <div class="bar"></div>
   <h1>Johnny McConkie</h1>
-  <p class="pos">Full-stack engineer in Provo. I usually end up selling what I build, too.</p>
+  <p class="pos">BYU Information Systems · Dec 2026</p>
   <p class="proof"><b>30</b> agencies signed · <b>$1.2M</b> closed in sales · <b>1,700+</b> GitHub contributions</p>
-  <div class="foot"><span>Full-stack &amp; AI product engineer · BYU ’26</span><span>johnnymcconkie.com</span></div>
+  <div class="foot"><span>Provo, Utah</span><span>johnnymcconkie.com</span></div>
 </body>
 </html>

@@ -267,7 +267,6 @@ export const NEOFETCH_ART = [
 
 export const NEOFETCH_INFO = [
   ['Name', profile.name],
-  ['Pitch', profile.line],
   ['Proof', `${projects[0].metric} · ${experience.find((e) => e.slug === 'sunrun').metric}`],
   ['Building', 'LedgerLine + LLM evaluation research'],
   ['School', 'BYU Information Systems, Dec 2026'],
