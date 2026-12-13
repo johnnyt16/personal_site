@@ -72,7 +72,7 @@ export const education = {
   period: 'Dec 2026',
   college: 'Marriott School of Business',
   degree: 'B.S. Information Systems · Minor in Entrepreneurship · 3.6 GPA',
-  honors: ['Crocker Innovation Fellow', 'BYU Sloan Speech Showcase finalist', 'Four BYU Miller Grants', 'BYU A.I. Association'],
+  honors: ['Crocker Innovation Fellow', 'BYU Sloan Speech Showcase finalist', '4x BYU Miller Grants', 'BYU A.I. Association'],
   coursework: ['Advanced Database', 'Database Modeling', 'Statistics', 'Programming', 'Information Security'],
 };
 

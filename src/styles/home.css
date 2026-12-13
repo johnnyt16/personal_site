@@ -119,6 +119,24 @@
 .icon-button:hover, .theme-toggle:hover { color: var(--text); border-color: var(--muted); }
 .icon-button:active, .theme-toggle:active { transform: scale(0.94); }
 .icon-button svg { width: 18px; height: 18px; }
+.contact-copy { position: relative; }
+.copied {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease);
+}
+.copied.is-shown { opacity: 1; transform: none; }
 
 .kbd-hint { margin-top: 14px; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
 .kbd-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }

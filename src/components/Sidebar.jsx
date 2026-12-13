@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { profile, sections } from '../data/resume';
 import ThemeToggle from './ThemeToggle';
 import ExternalIcon from './ExternalIcon';
@@ -6,7 +6,7 @@ import { MailIcon, LinkedInIcon, GitHubIcon, FileIcon } from './Icons';
 import { openTerminal } from '../lib/mode';
 
 const contacts = [
-  { label: 'Email', href: `mailto:${profile.email}`, Icon: MailIcon },
+  { label: 'Email', href: `mailto:${profile.email}`, Icon: MailIcon, copy: profile.email },
   { label: 'LinkedIn', href: profile.linkedin, Icon: LinkedInIcon, external: true },
   { label: 'GitHub', href: profile.github, Icon: GitHubIcon, external: true },
   { label: 'Resume (PDF)', href: profile.resumeUrl, Icon: FileIcon },
@@ -16,6 +16,17 @@ const contacts = [
 export default function Sidebar({ active }) {
   // Easter egg for touch devices: tap the name five times for the terminal.
   const taps = useRef([]);
+  // mailto: does nothing without a default mail app, so the email button
+  // also copies the address and says so.
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef();
+  function onCopy(text) {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopied(true);
+      clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 2400);
+    }, () => {});
+  }
   function onNameTap() {
     const now = Date.now();
     taps.current = [...taps.current.filter((t) => now - t < 1500), now];
@@ -56,16 +67,22 @@ export default function Sidebar({ active }) {
           {contacts.map((c) => {
             const Icon = c.Icon;
             return (
-              <li key={c.label}>
+              <li key={c.label} className={c.copy ? 'contact-copy' : undefined}>
                 <a
                   className="icon-button"
                   href={c.href}
-                  aria-label={c.label}
-                  title={c.label}
+                  aria-label={c.copy ? `${c.label}: ${c.copy}` : c.label}
+                  title={c.copy ?? c.label}
+                  onClick={c.copy ? () => onCopy(c.copy) : undefined}
                   {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                 >
                   <Icon />
                 </a>
+                {c.copy && (
+                  <span className={`copied${copied ? ' is-shown' : ''}`} role="status">
+                    {copied ? 'Email copied' : ''}
+                  </span>
+                )}
               </li>
             );
           })}
