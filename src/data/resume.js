@@ -39,11 +39,15 @@ export const experience = [
   {
     slug: 'big-star',
     title: 'Big Star Construction & Design',
-    role: 'Project Manager',
+    role: 'Sales & Project Manager',
     period: '2024–now',
-    metric: '+25% sales efficiency',
-    detail:
-      'Sales and project management for Big Star Construction & Design. Designed an on-site estimating process that shortened quote-to-close, and built the CRM lead tracker and follow-up cadence.',
+    metric: '$800K closed',
+    detail: 'Sales and project management for Big Star Construction & Design and Premium Surface Solutions.',
+    highlights: [
+      'Closed $800K in project revenue, managing each sale from on-site estimate to signed contract',
+      'Launched Meta lead-ad campaigns that cut cost per lead 89% ($90 to $10), plus a system logging every lead for follow-up',
+      'Designed an on-site estimating method that cut quote turnaround 50% and became the company standard',
+    ],
   },
   {
     slug: 'sunrun',
@@ -56,7 +60,7 @@ export const experience = [
   {
     slug: 'byu-ce',
     title: 'BYU Continuing Education',
-    role: 'Database Operations',
+    role: 'Student Employee',
     period: '2022–23',
     metric: '2 weeks → 2 days',
     detail: 'A SQL automation pipeline that cut a recurring team process from two weeks to two days. It became standard practice.',
@@ -67,8 +71,8 @@ export const education = {
   school: 'Brigham Young University',
   period: 'Dec 2026',
   college: 'Marriott School of Business',
-  degree: 'B.S. Information Systems · Minor in Entrepreneurship · 3.7 major GPA',
-  honors: ['Crocker Innovation Fellow', 'BYU Sloan Speech Showcase finalist', 'Three BYU Miller Grants', 'BYU A.I. Association'],
+  degree: 'B.S. Information Systems · Minor in Entrepreneurship · 3.6 GPA',
+  honors: ['Crocker Innovation Fellow', 'BYU Sloan Speech Showcase finalist', 'Four BYU Miller Grants', 'BYU A.I. Association'],
   coursework: ['Advanced Database', 'Database Modeling', 'Statistics', 'Programming', 'Information Security'],
 };
 
@@ -94,9 +98,9 @@ export const tools =
 /** Home page sections, in order. Drives the sidebar nav. */
 export const sections = [
   { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
   { id: 'research', label: 'Research' },
   { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
   { id: 'life', label: 'Off the clock' },
 ];

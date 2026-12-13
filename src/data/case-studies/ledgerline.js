@@ -9,7 +9,7 @@ export default {
     { label: 'Role', value: 'Builder & Operator' },
     { label: 'Timeline', value: 'Oct 2025 – now' },
     { label: 'Stack', value: 'Next.js, PostgreSQL, Prisma, Claude API, Railway' },
-    { label: 'Results', value: 'Bookkeeping effort cut by more than half for 3 clients' },
+    { label: 'Results', value: '24,000+ transactions categorized · 70+ hours saved a year · bookkeeping effort cut by more than half' },
   ],
   sections: [
     {
@@ -83,7 +83,8 @@ export default {
     {
       heading: 'Results',
       bullets: [
-        'Cut the time and effort of monthly bookkeeping by more than half',
+        'Categorized 24,000+ transactions and cut the time and effort of monthly bookkeeping by more than half, saving 70+ manual hours a year',
+        'Bookkeeping and payroll for 12 employees now run on the platform',
         'More consistent categorization, because each client’s past decisions drive future ones',
         'All three clients’ books in one database, which opened up reporting and projections we couldn’t do before',
       ],

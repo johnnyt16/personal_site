@@ -9,7 +9,7 @@ export default {
     { label: 'Role', value: 'Technical Co-founder' },
     { label: 'Timeline', value: '2025 – 2026' },
     { label: 'Stack', value: 'Python, Vite, Node.js, PostgreSQL, AWS EC2' },
-    { label: 'Results', value: '~99% agreement with manual attendance in a school pilot' },
+    { label: 'Results', value: '~99% agreement with manual attendance in a pilot at the largest private school in Utah' },
   ],
   sections: [
     {
@@ -66,7 +66,7 @@ export default {
         },
         {
           heading: 'Proving it worked',
-          body: 'In a pilot with a private school in Utah, we ran the system side by side with manual attendance and it agreed about 99% of the time.',
+          body: 'In a pilot at the largest private school in Utah, we ran the system side by side with manual attendance and it agreed about 99% of the time.',
         },
       ],
     },

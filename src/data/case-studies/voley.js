@@ -11,7 +11,7 @@ export default {
     { label: 'Timeline', value: 'Feb 2025 – Apr 2026' },
     { label: 'Team', value: 'Me + 5 contract developers' },
     { label: 'Stack', value: 'Next.js, Node.js, PostgreSQL, Twilio' },
-    { label: 'Results', value: '30 agencies signed · $42K in grants · keynote, Insurtech Utah 2025' },
+    { label: 'Results', value: '30 agencies signed · $5K MRR under contract · $42K raised · keynote, Insurtech Utah 2025' },
   ],
   sections: [
     {
@@ -74,7 +74,7 @@ export default {
         },
         {
           heading: 'Selling it',
-          body: 'I built the pipeline myself through cold outreach and technical demos. 54% of cold-call conversations turned into demos, and 45% of demos turned into signed letters of intent. We signed 30 agencies, and 12 committed to onboarding. We won $42K in grants, including $17K across three BYU Miller Grants, and I gave the keynote at Insurtech Utah 2025.',
+          body: 'I built the pipeline myself through cold outreach and technical demos. 54% of cold-call conversations turned into demos, and 45% of demos turned into signed letters of intent. We signed 30 agencies, $5K in monthly recurring revenue under contract, and onboarded 10 before carrier registration delays stalled the rollout. We raised $42K to fund development, $25K from insurance-industry investors and $17K across three BYU Miller Grants, and I gave the keynote at Insurtech Utah 2025.',
         },
         {
           heading: 'A dependency we didn’t control',
@@ -85,7 +85,7 @@ export default {
     {
       heading: 'Why we shut it down',
       body: [
-        'We could have kept grinding. But between the compliance wall, lukewarm follow-through after signing, and a ceiling of maybe 50 to 100 agencies, the math didn’t work. Agencies on other management systems didn’t have the same problem, so growing beyond HawkSoft would have meant building a different product. We were running low on money and decided our time was worth more elsewhere.',
+        'We could have kept grinding. But between the compliance wall, lukewarm follow-through after signing, and a ceiling of maybe 50 to 100 agencies, the math didn’t work. Agencies on other management systems didn’t have the same problem, so growing beyond HawkSoft would have meant building a different product. We were running low on money and decided our time was worth more elsewhere, so we transferred the technology and our research to NovaSuite.',
       ],
     },
     {
@@ -93,7 +93,7 @@ export default {
       subsections: [
         {
           heading: 'A letter of intent is not demand',
-          body: 'People will sign something that costs them nothing. The real signal is someone paying or changing how they work. Our top of funnel looked great, but fewer than 10% of the agencies that signed letters of intent ever actually used the product. A product that asks a team to change how it operates is a much harder sell than it looks, especially in an established industry like insurance.',
+          body: 'People will sign something that costs them nothing. The real signal is someone paying or changing how they work. In our first sales cycle, the top of funnel looked great, but fewer than 10% of the agencies that signed letters of intent ever actually used the product. A product that asks a team to change how it operates is a much harder sell than it looks, especially in an established industry like insurance.',
         },
         {
           heading: 'Know what you don’t control',

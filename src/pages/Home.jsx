@@ -62,6 +62,14 @@ export default function Home() {
           </ul>
         </Section>
 
+        <Section id="experience" title="Experience">
+          <ul className="rows">
+            {experience.map((e) => (
+              <Row key={e.slug} item={e} />
+            ))}
+          </ul>
+        </Section>
+
         <Section id="research" title="Research">
           <ul className="rows">
             <Row item={research} />
@@ -72,14 +80,6 @@ export default function Home() {
           <ul className="rows">
             {sideProjects.map((p) => (
               <Row key={p.slug} item={p} />
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="experience" title="Experience">
-          <ul className="rows">
-            {experience.map((e) => (
-              <Row key={e.slug} item={e} />
             ))}
           </ul>
         </Section>
