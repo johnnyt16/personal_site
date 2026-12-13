@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { profile, sections } from '../data/resume';
-import github from '../data/github.json';
 import ThemeToggle from './ThemeToggle';
 import ExternalIcon from './ExternalIcon';
 import { MailIcon, LinkedInIcon, GitHubIcon, FileIcon } from './Icons';
@@ -36,12 +35,6 @@ export default function Sidebar({ active }) {
         <p className="status">
           <span className="status-dot" aria-hidden="true" />
           {profile.status}
-        </p>
-        <p className="gh">
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            <span className="num">{github.contributions.toLocaleString('en-US')}</span> GitHub contributions in the last year
-            <ExternalIcon />
-          </a>
         </p>
 
         <nav className="toc" aria-label="Sections">
