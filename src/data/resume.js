@@ -15,7 +15,7 @@ export const profile = {
   // Search and link-preview description; not shown on the page.
   positioning: 'BYU Information Systems, December 2026. Co-founder of Voley; builds LedgerLine and AttendEase.',
   email: 'johntaylormcc@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/mcconkiejohn',
+  linkedin: 'https://www.linkedin.com/in/mcconkiejohn/',
   github: 'https://github.com/johnnyt16',
   resumeUrl: '/Johnny-McConkie-Resume.pdf',
 };
