@@ -10,7 +10,7 @@
 export const profile = {
   name: 'Johnny McConkie',
   intro:
-    'I like building things, so I build a lot of them: two startups, an AI bookkeeping platform, client websites, and trading bots. Away from the keyboard: music, saunas and cold plunges, coffee tables and shelves, and Veci, my clothing brand.',
+    'I like building things, so I build a lot of them: two startups, an automated bookkeeping tool, client websites, and trading bots. Away from the keyboard: music, saunas and cold plunges, furniture, and Veci, my clothing brand.',
   status: 'Graduating BYU Dec 2026 · open to roles starting Jan 2027',
   // Search and link-preview description; not shown on the page.
   positioning: 'BYU Information Systems, December 2026. Co-founder of Voley; builds LedgerLine and AttendEase.',
